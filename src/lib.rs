@@ -43,7 +43,7 @@ static COMMANDS: [Command; 8] = [
 ];
 
 /// The small labyrinth from `favicon.svg`, on a grid of 16 cells.
-const ICON: &str = "M1 2h1v11h-1zM1 13h7v1h-7zM1 1h13v1h-13zM3 4h1v7h-1zM3 11h3v1h-3zM3 3h9v1h-9zM5 6h1v5h-1zM5 5h5v1h-5zM7 7h1v6h-1zM9 6h1v8h-1zM11 4h1v9h-1zM11 13h3v1h-3zM13 2h1v11h-1z";
+const ICON: &str = "M0 1h1v5h-1zM0 9h1v5h-1zM0 6h3v1h-3zM0 8h3v1h-3zM0 14h7v1h-7zM0 0h15v1h-15zM2 3h1v3h-1zM2 9h1v3h-1zM2 12h5v1h-5zM2 2h11v1h-11zM4 5h1v5h-1zM4 10h3v1h-3zM4 4h7v1h-7zM6 11h1v1h-1zM6 6h3v3h-3zM8 9h1v1h-1zM8 13h1v1h-1zM8 10h3v1h-3zM8 12h5v1h-5zM8 14h7v1h-7zM10 5h1v1h-1zM10 9h1v1h-1zM10 6h3v1h-3zM10 8h3v1h-3zM12 3h1v3h-1zM12 9h1v3h-1zM14 1h1v13h-1z";
 
 const GUIDE_DELAY_MS: i32 = 400;
 const ECHO_MS: i32 = 4000;
