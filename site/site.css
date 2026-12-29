@@ -17,7 +17,7 @@ nav.ph-tabs { position: sticky; top: 0; z-index: var(--layer-float); }
 .ph-tab[aria-current] b { color: var(--accent); font-weight: 600; }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 12rem; gap: var(--space-10); align-items: center; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: var(--space-10); align-items: center; }
 .hero__art { grid-column: 2; grid-row: 1; width: 100%; fill: var(--ink); }
 .hero__text { grid-column: 1; grid-row: 1; display: grid; gap: var(--space-5); }
 .actions, .links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
