@@ -81,8 +81,20 @@ dialog.ph-palette::backdrop { background: transparent; }
   .print-only { display: inline; }
   main { max-width: none; padding: 0; }
   main > section { padding: 0; }
-  .job { grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-4); }
+  header br { display: none; }
+  .job { display: block; }
+  .job + .job { margin-top: var(--space-4); }
+  .job header { margin-bottom: var(--space-1); break-inside: avoid; break-after: avoid; }
   .job li { break-inside: avoid; }
-  .sub { margin: var(--space-4) 0 var(--space-3); break-after: avoid; }
+  .job li + li { margin-top: 0; }
+  .sub { margin: var(--space-4) 0 var(--space-2); break-after: avoid; }
+  .job header p, #resume > p.print-only { font-size: 0.75rem; }
+  /* One line of text per skill group, so a PDF reads in order. */
+  .skills { display: block; }
+  .skills dt, .skills dd { display: inline; margin: 0; }
+  .skills dt { font-size: 0.8125rem; font-weight: 600; color: var(--ink); }
+  .skills dt::after { content: ": "; }
+  .skills dd::after { content: "\A"; white-space: pre; }
+  #resume > .prose { margin-top: var(--space-2); }
   .ph .prose, .ph .prose-sm { max-width: none; font-size: 0.8125rem; line-height: 1.25rem; }
 }

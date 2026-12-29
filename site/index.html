@@ -12,6 +12,8 @@
 <script>try { const t = localStorage.getItem('cartridge'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 <link rel="stylesheet" href="phosphor/tokens.css">
 <link rel="stylesheet" href="phosphor/bundle.css">
+<!-- Real semibold and italic for the reading face. Faked bold prints as repeated text in a PDF. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,600;1,400&display=swap">
 <link rel="stylesheet" href="site.css">
 </head>
 <body class="ph" data-mode="normal">
@@ -107,12 +109,13 @@
 
   <section id="resume" aria-labelledby="resume-h">
     <h2 id="resume-h" class="display-md"><span class="print-only">Taylor Aishman · </span>Resume</h2>
+    <p class="print-only"><a href="https://tayloraishman.github.io">tayloraishman.github.io</a> · <a href="https://github.com/TaylorAishman">github.com/TaylorAishman</a> · <a href="https://www.linkedin.com/in/tayloraishman/">linkedin.com/in/tayloraishman</a></p>
     <p class="prose">Robotics engineer who leads strategic customer programs from deployment through adoption, translating field evidence into executive decisions, product priorities and measurable fleet performance. Combines cross-functional leadership across Product, R&amp;D, Systems, Solutions and Sales with mobile-manipulator and AGV expertise, fleet analytics and root-cause engineering.</p>
 
     <h3 class="sub">Experience</h3>
 
     <article class="job">
-      <header><h4>Robotics Deployment Engineer</h4><p>Pickle Robot Co.<br>Greenville, SC<br>July 2025 to present</p></header>
+      <header><h4>Robotics Deployment Engineer</h4><p>Pickle Robot Co.<span class="print-only"> · </span><br>Greenville, SC<span class="print-only"> · </span><br>July 2025 to present</p></header>
       <ul class="prose-sm">
         <li><strong>Strategic account leadership.</strong> Own a high-priority, multi-site customer program spanning three deployments, three business units and five mobile manipulators. Direct two deployment engineers supporting 20-hour weekday operations.</li>
         <li><strong>Customer adoption and value.</strong> Increased robot utilization from approximately 2 to 6+ hours per shift by redesigning operator practices, robot workflows and integration with site processes and third-party automation.</li>
@@ -125,7 +128,7 @@
     </article>
 
     <article class="job">
-      <header><h4>Robotics Implementation Engineer I</h4><p>ArcBest Technologies<br>Fort Smith, AR<br>January 2025 to July 2025</p></header>
+      <header><h4>Robotics Implementation Engineer I</h4><p>ArcBest Technologies<span class="print-only"> · </span><br>Fort Smith, AR<span class="print-only"> · </span><br>January 2025 to July 2025</p></header>
       <ul class="prose-sm">
         <li><strong>Customer launch and fleet readiness.</strong> Maintained deployment readiness for a semi-autonomous forklift AGV fleet by resolving hardware, autonomy, navigation, localization and network failures onsite.</li>
         <li><strong>Navigation reliability.</strong> Restored accurate routing after identifying LiDAR map distortion through telemetry and observability data and remapping affected areas.</li>
@@ -135,7 +138,7 @@
     </article>
 
     <article class="job">
-      <header><h4>Software Development Intern</h4><p>University of Arkansas for Medical Sciences<br>Little Rock, AR<br>May 2023 to December 2023</p></header>
+      <header><h4>Software Development Intern</h4><p>University of Arkansas for Medical Sciences<span class="print-only"> · </span><br>Little Rock, AR<span class="print-only"> · </span><br>May 2023 to December 2023</p></header>
       <ul class="prose-sm">
         <li><strong>Large-scale data automation.</strong> Automated ingestion, quality filtering and warehousing of 2.4M+ <i>Salmonella</i> genomes by building a Python and Bash pipeline on the Pinnacle HPC.</li>
         <li><strong>Analytical modeling.</strong> Applied genome coverage and quality thresholds and trained a hidden Markov model to identify novel <i>Salmonella</i> strains in Arkansas poultry facilities.</li>
@@ -143,7 +146,7 @@
     </article>
 
     <article class="job">
-      <header><h4>Undergraduate Researcher</h4><p>Hendrix College, Department of Chemistry<br>Conway, AR<br>May 2022 to September 2022</p></header>
+      <header><h4>Undergraduate Researcher</h4><p>Hendrix College, Department of Chemistry<span class="print-only"> · </span><br>Conway, AR<span class="print-only"> · </span><br>May 2022 to September 2022</p></header>
       <ul class="prose-sm">
         <li><strong>Compute acceleration.</strong> Reduced lab-wide compute lead time by months by building a Python and Bash pipeline that automated and parallelized hundreds of thousands of molecular-simulation experiments across eight experimental opioid agonists.</li>
         <li><strong>Analysis reliability.</strong> Identified and corrected invalid molecular-orbital calculations before results were propagated.</li>
