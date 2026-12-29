@@ -1,0 +1,25 @@
+[package]
+name = "site"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wasm-bindgen = "=0.2.131"
+
+[dependencies.web-sys]
+version = "0.3.108"
+features = [
+  "Document", "DomRect", "DomStringMap", "DomTokenList", "Element", "Event", "EventTarget",
+  "HtmlDialogElement", "HtmlElement", "HtmlInputElement", "HtmlSelectElement", "KeyboardEvent",
+  "Location", "MouseEvent", "Node", "NodeList", "Storage", "Window",
+]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"

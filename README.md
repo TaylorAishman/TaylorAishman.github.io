@@ -1,14 +1,22 @@
 # TaylorAishman.github.io
 
-Personal site: current projects and resume. Plain HTML, CSS and a little JavaScript, with no build step.
+Personal site: current projects and resume. The text is plain HTML. The keys, command palette and theme switch are Rust, compiled to WebAssembly.
 
-| File | Contents |
+| Path | Contents |
 | --- | --- |
-| `index.html` | All of the text |
-| `site.css` | Layout, and a print style that prints only the resume |
-| `site.js` | Keys, command palette and theme switch |
-| `phosphor/` | The Phosphor design system: copies of `tokens.css` and `components/bundle.css`. Do not edit them here |
+| `site/index.html` | All of the text |
+| `site/site.css` | Layout, and a print style that prints only the resume |
+| `site/phosphor/` | The Phosphor design system: copies of `tokens.css` and `components/bundle.css`. Do not edit them here |
+| `src/lib.rs` | The interactive layer |
+| `build.sh` | Builds the site into `dist/`. It installs `wasm-bindgen` if it is missing |
 
-To see it locally, run `python3 -m http.server` and open <http://localhost:8000>.
+To see it locally:
+
+```sh
+./build.sh
+python3 -m http.server --directory dist
+```
+
+Then open <http://localhost:8000>. A push to `main` builds and deploys the site with GitHub Actions.
 
 Keys: `1` to `3` go to a section, `space` opens the guide, `:` or `ctrl k` opens the commands.
