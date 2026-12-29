@@ -31,9 +31,11 @@ const fn command(key: &'static str, name: &'static str, action: Action) -> Comma
 }
 
 /// One vocabulary: the guide and the palette both read this list, in this order.
-static COMMANDS: [Command; 8] = [
+static COMMANDS: [Command; 10] = [
     command("h", "home", Action::Go("home")),
     command("p", "projects", Action::Go("projects")),
+    command("u", "updates", Action::Go("updates")),
+    command("w", "writing", Action::Go("writing")),
     command("r", "resume", Action::Go("resume")),
     command("g", "open github", Action::Open("https://github.com/TaylorAishman")),
     command("l", "open linkedin", Action::Open("https://www.linkedin.com/in/tayloraishman/")),
@@ -45,6 +47,7 @@ static COMMANDS: [Command; 8] = [
 /// The monogram from `favicon.svg`, on a grid of 16 cells.
 const ICON: &str = "M0 0H16V16H0ZM2 2V4H4V14H6V4H9V14H11V10H12V14H14V2ZM11 4H12V8H11Z";
 
+const SECTION_LINE_PX: f64 = 160.0;
 const GUIDE_DELAY_MS: i32 = 400;
 const ECHO_MS: i32 = 4000;
 
@@ -104,8 +107,13 @@ impl App {
     fn run(&self, action: Action) -> Result {
         match action {
             Action::Go(id) => {
+                let hash = format!("#{id}");
+                // A post or an archive has none of the sections of the home page.
+                if self.window.location().pathname()? != "/" {
+                    return self.window.location().set_href(&format!("/{hash}"));
+                }
                 self.window.location().set_hash(id)?;
-                find::<Element>(&self.document, &format!("#{id}"))?.scroll_into_view();
+                find::<Element>(&self.document, &hash)?.scroll_into_view();
             }
             Action::Open(url) => self.window.location().set_href(url)?,
             Action::NextTheme => {
@@ -124,6 +132,14 @@ impl App {
             Action::Palette => self.open_palette()?,
         }
         Ok(())
+    }
+
+    /// The commands that apply here. A section with no posts has no tab.
+    fn commands(&self) -> Result<Vec<&'static Command>> {
+        let tabs = tab_names(&self.document)?;
+        let applies =
+            |c: &&Command| !matches!(c.action, Action::Go(id) if !tabs.iter().any(|t| t == id));
+        Ok(COMMANDS.iter().filter(applies).collect())
     }
 
     // Theme
@@ -180,7 +196,7 @@ impl App {
 
     fn start_guide_and_tabs(&'static self) -> Result {
         let grid: Element = find(&self.guide, ".ph-guide__grid")?;
-        for command in &COMMANDS {
+        for command in self.commands()? {
             let item = self.document.create_element("button")?;
             item.set_attribute("type", "button")?;
             item.set_class_name("ph-guide__item");
@@ -203,8 +219,8 @@ impl App {
         })?;
 
         for (index, tab) in all(&self.document, ".ph-tab")?.into_iter().enumerate() {
-            let name = COMMANDS[index].name;
-            on(&tab, "click", move |event| self.teach(&event, name, &(index + 1).to_string()))?;
+            let name = tab_name(&tab);
+            on(&tab, "click", move |event| self.teach(&event, &name, &(index + 1).to_string()))?;
         }
         Ok(())
     }
@@ -301,7 +317,7 @@ impl App {
         let query = self.input.value().trim().to_lowercase();
         let mut shown = Vec::new();
         let mut html = String::new();
-        for command in COMMANDS.iter().filter(|c| c.action != Action::Palette) {
+        for command in self.commands()?.into_iter().filter(|c| c.action != Action::Palette) {
             let Some(from) = command.name.find(&query) else { continue };
             // Only text from COMMANDS reaches the markup, never the query.
             let (before, rest) = command.name.split_at(from);
@@ -364,7 +380,7 @@ impl App {
             if key == "Escape" {
                 return self.close_guide();
             }
-            if let Some(command) = COMMANDS.iter().find(|c| c.key == key) {
+            if let Some(command) = self.commands()?.into_iter().find(|c| c.key == key) {
                 event.prevent_default();
                 self.close_guide()?;
                 return self.run(command.action);
@@ -387,28 +403,38 @@ impl App {
                 event.prevent_default();
                 self.open_palette()
             }
-            "1" => self.run(COMMANDS[0].action),
-            "2" => self.run(COMMANDS[1].action),
-            "3" => self.run(COMMANDS[2].action),
-            _ => Ok(()),
+            // A digit goes to the tab with that number.
+            digit => {
+                let index = digit.parse::<usize>().ok().and_then(|n| n.checked_sub(1));
+                let tabs = tab_names(&self.document)?;
+                let name = index.and_then(|i| tabs.get(i));
+                let command = COMMANDS.iter().find(|c| name.is_some_and(|n| n == c.name));
+                command.map_or(Ok(()), |c| self.run(c.action))
+            }
         }
     }
 
-    /// Marks the last section whose top has passed the upper third of the window.
+    /// Marks the last section whose top has passed a line just below the tabs. The line must be
+    /// higher than the shortest section, or a jump to that section marks the one after it.
     fn locate(&self) -> Result {
+        // The other pages belong to one tab, which the HTML already marks.
+        if let Some(tab) = find::<Element>(&self.document, "main")?.get_attribute("data-tab") {
+            self.place.set_text_content(Some(&tab));
+            return Ok(());
+        }
         let height = self.window.inner_height()?.as_f64().unwrap_or_default();
         let at_end = height + self.window.scroll_y()? >= f64::from(self.root.scroll_height()) - 2.0;
         let sections = all(&self.document, "main > section")?;
         let current = if at_end {
             sections.last()
         } else {
-            let passed = |s: &&Element| s.get_bounding_client_rect().top() < height / 3.0;
+            let passed = |s: &&Element| s.get_bounding_client_rect().top() < SECTION_LINE_PX;
             sections.iter().rfind(passed).or(sections.first())
         };
         let id = current.ok_or("no sections")?.id();
         self.place.set_text_content(Some(&id));
         for tab in all(&self.document, ".ph-tab")? {
-            if tab.get_attribute("href").is_some_and(|href| href[1..] == id) {
+            if tab_name(&tab) == id {
                 tab.set_attribute("aria-current", "true")?;
             } else {
                 tab.remove_attribute("aria-current")?;
@@ -440,6 +466,16 @@ fn find<T: JsCast>(scope: &web_sys::Node, selector: &str) -> Result<T> {
 fn all(document: &Document, selector: &str) -> Result<Vec<Element>> {
     let nodes = document.query_selector_all(selector)?;
     Ok((0..nodes.length()).filter_map(|i| nodes.item(i)?.dyn_into().ok()).collect())
+}
+
+/// The section that a tab goes to: the part of its address after `#`.
+fn tab_name(tab: &Element) -> String {
+    let href = tab.get_attribute("href").unwrap_or_default();
+    href.rsplit('#').next().unwrap_or_default().into()
+}
+
+fn tab_names(document: &Document) -> Result<Vec<String>> {
+    Ok(all(document, ".ph-tab")?.iter().map(tab_name).collect())
 }
 
 fn target(event: &Event) -> Option<Element> {

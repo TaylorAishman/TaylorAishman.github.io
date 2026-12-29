@@ -33,6 +33,30 @@ nav.ph-tabs { position: sticky; top: 0; z-index: var(--layer-float); }
 .ok { color: var(--ok); } .info { color: var(--info); } .muted { color: var(--ink-muted); }
 .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-4); margin-top: auto; padding-top: var(--space-3); border-top: var(--stroke-hair) solid var(--line); color: var(--ink-muted); }
 
+/* Updates, writing and posts */
+.entries { margin: var(--space-10) 0 0; padding: 0; list-style: none; }
+.entries li { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: var(--space-1) var(--space-10); padding: var(--space-4) 0; border-top: var(--stroke-hair) solid var(--line); }
+.entries h3 { font-size: inherit; font-weight: 600; }
+.byline { color: var(--ink-muted); }
+.draft { color: var(--warn); }
+.nowrap { white-space: nowrap; }
+.lead, .more { margin-top: var(--space-5); }
+.post .byline { margin: var(--space-3) 0 var(--space-10); }
+.post .prose > * + * { margin-top: var(--space-4); }
+.post .prose :is(h1, h2, h3, h4) { margin-top: var(--space-10); font-family: var(--font-ui); font-size: 1rem; font-weight: 600; }
+.post .prose :is(h1, h2) { padding-bottom: var(--space-1); border-bottom: var(--stroke-hair) solid var(--line-strong); }
+.post .prose ul { padding-left: 2ch; list-style: "· "; }
+.post .prose ol { margin-bottom: 0; padding-left: 4ch; }
+.post .prose :is(pre, code) { font-family: var(--font-ui); font-size: 0.875rem; background: var(--bg-sunk); }
+.post .prose code { padding: 0 0.5ch; overflow-wrap: anywhere; }
+.post .prose pre { margin-bottom: 0; padding: var(--space-3) var(--space-4); overflow-x: auto; border: var(--stroke-hair) solid var(--line); }
+.post .prose pre code { padding: 0; overflow-wrap: normal; }
+.post .prose blockquote { margin-inline: 0; padding-left: 2ch; border-left: var(--stroke-focus) solid var(--line-strong); color: var(--ink-muted); }
+.post .prose img { display: block; max-width: 100%; height: auto; border: var(--stroke-hair) solid var(--line-strong); }
+.post .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.post .prose :is(th, td) { padding: var(--space-1) var(--space-3); border: var(--stroke-hair) solid var(--line); text-align: left; }
+.post .prose hr { border: 0; border-top: var(--stroke-hair) solid var(--line-strong); }
+
 /* Resume */
 .sub { font-size: inherit; font-weight: 600; margin: var(--space-10) 0 var(--space-5); padding-bottom: var(--space-1); border-bottom: var(--stroke-hair) solid var(--line-strong); }
 .job { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: var(--space-3) var(--space-10); }
@@ -59,14 +83,16 @@ dialog.ph-palette::backdrop { background: transparent; }
 @media (pointer: coarse) { .ph-palette .ph-prompt input { font-size: 1rem; } }
 
 @media (max-width: 52rem) {
-  .hero, .job, .skills { grid-template-columns: minmax(0, 1fr); }
+  .hero, .job, .skills, .entries li { grid-template-columns: minmax(0, 1fr); }
   .hero__art { grid-column: 1; grid-row: 1; width: 105px; }
   .hero { gap: var(--space-5); }
   .hero__text { grid-row: 2; }
   .hero .display-xl { font-size: 2.5rem; line-height: 2.5rem; }
   .skills dd { margin-bottom: var(--space-3); }
   .wide, #where, .ph-status__echo { display: none; }
-  .ph-tab { padding-block: 0.75rem; }
+  /* The numbers are for a keyboard. Without them, five tabs fit on one line. */
+  .ph-tab { padding: 0.75rem 1ch; }
+  .ph-tab b { display: none; }
   footer.ph-status { min-height: 2.75rem; line-height: 2.75rem; }
   .ph-guide { bottom: 3.5rem; }
 }
@@ -74,7 +100,7 @@ dialog.ph-palette::backdrop { background: transparent; }
 /* Printing gives a plain resume. */
 @media print {
   html[data-theme] { --bg: #fff; --ink: #000; --ink-muted: #333; --line: #999; --line-strong: #666; }
-  nav, footer, #home, #projects, #guide, #palette { display: none !important; }
+  nav, footer, #home, #projects, main:not([data-tab]) > :is(#updates, #writing), .more, #guide, #palette { display: none !important; }
   .print-only { display: inline; }
   div.print-only { display: block; }
   div.print-only ul { padding-left: 2ch; list-style: "· "; }

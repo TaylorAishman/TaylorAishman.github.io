@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="ochre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{summary}}">
+<link rel="canonical" href="{{url}}">
+<meta property="og:title" content="{{social}}">
+<meta property="og:description" content="{{summary}}">
+<meta property="og:type" content="{{kind}}">
+<meta property="og:url" content="{{url}}">
+{{feed}}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try { const t = localStorage.getItem('cartridge'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+<link rel="stylesheet" href="/phosphor/tokens.css">
+<link rel="stylesheet" href="/phosphor/bundle.css">
+<!-- All font faces that the site uses. Real semibold and italic: faked bold prints as repeated text in a PDF. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Martian+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body class="ph" data-mode="normal">
+
+<nav class="ph-tabs" aria-label="Sections">
+{{tabs}}</nav>
+
+<main{{tab}}>
+{{main}}</main>
+
+<div id="guide" class="ph-guide" role="dialog" aria-label="Key guide" hidden>
+  <div class="ph-guide__head"><kbd class="ph-key">space</kbd> <b>then</b></div>
+  <div class="ph-guide__grid"></div>
+</div>
+
+<dialog id="palette" class="ph-palette" aria-label="Command palette" data-mode="command">
+  <div class="ph-prompt"><input type="text" role="combobox" aria-label="Command" aria-expanded="true" aria-controls="results" autocomplete="off" spellcheck="false"></div>
+  <ul id="results" class="ph-menu" role="listbox" aria-label="Commands"></ul>
+  <div class="ph-palette__foot"><span class="ph-keyhint"><kbd class="ph-key">enter</kbd>run</span><span class="ph-keyhint"><kbd class="ph-key">esc</kbd>close</span></div>
+</dialog>
+
+<footer class="ph-status js">
+  <span class="ph-status__mode" id="mode">BROWSE</span>
+  <span class="ph-status__seg is-strong" id="where"></span>
+  <span class="ph-status__echo" id="echo" role="status"></span>
+  <span class="ph-status__fill"></span>
+  <button class="ph-status__seg ph-status__seg--right js" id="guide-btn" type="button"><kbd class="ph-key">space</kbd> guide</button>
+  <button class="ph-status__seg ph-status__seg--right js wide" id="palette-btn" type="button"><kbd class="ph-key">:</kbd> commands</button>
+  <label class="ph-status__seg ph-status__seg--right js">theme
+    <select id="cartridge"><option>ochre</option><option>ricepaper</option><option>mocha</option><option>latte</option><option>aubergine</option><option>cassette</option><option>p1</option><option>hicon</option></select>
+  </label>
+</footer>
+
+<script type="module">import init from '/wasm/site.js'; init();</script>
+</body>
+</html>
