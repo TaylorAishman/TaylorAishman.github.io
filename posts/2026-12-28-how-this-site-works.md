@@ -1,7 +1,6 @@
 ---
 title: How this site works
 summary: Plain HTML pages, a small generator in Rust, and a keyboard layer in WebAssembly.
-draft: true
 ---
 
 This site is a set of plain HTML files on GitHub Pages. It has no server code, no JavaScript framework and no tracking scripts.

@@ -2,7 +2,6 @@
 title: Security advisories closed in serde_json
 summary: Three RustSec advisories stopped the daily checks. New lockfiles correct the problem.
 project: ESP32-DesktopTerminal
-draft: true
 ---
 
 The daily checks failed from 2026-12-07. The cause was not in the firmware. Three advisories for `serde_json` 1.0.154 made the dependency audit fail:
