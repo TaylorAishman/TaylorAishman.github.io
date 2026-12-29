@@ -1,0 +1,215 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&family=Martian+Mono:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@800&family=VT323&display=swap");
+
+/* Phosphor v2 components. Plain CSS; every value is a token; every length is in rem so the grid follows the reader's text size. */
+:root { color-scheme: dark; }
+[data-theme="ricepaper"], [data-theme="latte"], [data-theme="cassette"] { color-scheme: light; }
+
+/* ── Root ─────────────────────────────────────────────
+   Channel budget: position > border > colour. hue = status + syntax; accent = focus; bg-select = selection;
+   weight = headings; ink-faint = disabled; double border = modality; motion = cursor + alarm. */
+.ph, .ph * { box-sizing: border-box; }
+.ph {
+  --mode: var(--mode-normal);
+  font-family: var(--font-ui); font-size: 0.875rem; line-height: var(--row); font-weight: 400;
+  color: var(--ink); background: var(--bg);
+  font-variant-ligatures: none; font-feature-settings: "zero" 1; font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased; -webkit-user-select: text; user-select: text;
+}
+/* Mode is set once, on the app root or on a pane, and everything inside follows it. */
+.ph[data-mode="insert"], .ph [data-mode="insert"] { --mode: var(--mode-insert); }
+.ph[data-mode="visual"], .ph [data-mode="visual"] { --mode: var(--mode-visual); }
+.ph[data-mode="command"], .ph [data-mode="command"] { --mode: var(--mode-command); }
+.ph [data-mode="normal"] { --mode: var(--mode-normal); }
+.ph :focus-visible { outline: var(--stroke-focus) solid var(--focus); outline-offset: 2px; }
+.ph ::selection { background: var(--bg-select); color: var(--ink); }
+.ph strong, .ph .ui-strong { font-weight: 600; }
+.ph[data-reading="mono"] .prose, .ph[data-reading="mono"] .prose-sm { font-family: var(--font-ui); }
+.ph .prose, .ph .prose-sm { max-width: var(--measure-prose); }
+.ph .is-sel { background: var(--bg-select); }
+
+/* ── Cursor: the mode, at the locus of attention ─────
+   Shape follows the nearest ancestor with data-mode, so a pane can hold its own mode inside an app in another. */
+.ph, .ph [data-mode="normal"], .ph [data-mode="command"] {
+  --cur-min: 1ch; --cur-w: auto; --cur-pull: 0px; --cur-bg: var(--mode); --cur-ink: var(--on-mode); --cur-line: 0px;
+}
+.ph[data-mode="insert"], .ph [data-mode="insert"] {
+  --cur-min: 0px; --cur-w: var(--stroke-focus); --cur-pull: calc(var(--stroke-focus) * -1); --cur-bg: var(--mode); --cur-ink: transparent; --cur-line: 0px;
+}
+.ph[data-mode="visual"], .ph [data-mode="visual"] {
+  --cur-min: 1ch; --cur-w: auto; --cur-pull: 0px; --cur-bg: var(--bg-select); --cur-ink: var(--ink); --cur-line: 3px;
+}
+.ph-cursor {
+  display: inline-block; min-width: var(--cur-min); width: var(--cur-w); margin-right: var(--cur-pull); overflow: hidden;
+  height: var(--row); line-height: var(--row); vertical-align: top; text-align: center;
+  background: var(--cur-bg); color: var(--cur-ink); box-shadow: inset 0 calc(var(--cur-line) * -1) 0 var(--mode);
+}
+.ph-cursor.is-blink { animation: ph-blink 1.06s steps(1) infinite; }
+@keyframes ph-blink { 50% { opacity: 0; } }
+
+/* ── Pane ─────────────────────────────────────────── */
+.ph-pane {
+  position: relative; border: var(--stroke-hair) solid var(--line); background: var(--bg);
+  padding: var(--space-5) var(--space-4) var(--space-4);
+}
+.ph-pane__title, .ph-pane__hint {
+  position: absolute; top: calc(var(--row) / -2); padding: 0 var(--space-2); background: var(--bg); line-height: var(--row);
+}
+.ph-pane__title { left: var(--space-2); color: var(--ink-muted); }
+.ph-pane__hint { right: var(--space-2); color: var(--ink-muted); font-size: 0.75rem; }
+.ph-pane.is-active { border-color: var(--mode); box-shadow: inset 0 0 0 var(--stroke-hair) var(--mode); }
+.ph-pane.is-active .ph-pane__title { color: var(--ink); font-weight: 600; }
+.ph-pane.is-active .ph-pane__title::before { content: "● "; color: var(--mode); }
+.ph-pane--sunk, .ph-pane--sunk .ph-pane__title, .ph-pane--sunk .ph-pane__hint { background: var(--bg-sunk); }
+.ph-pane.is-alarm { border-color: var(--err); box-shadow: inset 0 0 0 var(--stroke-hair) var(--err); }
+.ph-pane.is-alarm .ph-pane__title { color: var(--err); font-weight: 600; }
+
+/* ── Status line: the periphery ───────────────────── */
+.ph-status {
+  display: flex; align-items: stretch; min-height: var(--row); font-size: 0.75rem; line-height: var(--row);
+  background: var(--bg-raised); color: var(--ink-muted); white-space: nowrap; overflow: hidden;
+}
+.ph-status__mode { padding: 0 var(--space-2); font-weight: 600; letter-spacing: .08em; background: var(--mode); color: var(--on-mode); }
+.ph-status__seg { padding: 0 var(--space-2); border-right: var(--stroke-hair) solid var(--line); color: inherit; text-decoration: none; }
+.ph-status__seg.is-strong { color: var(--ink); }
+.ph-status__fill { flex: 1; }
+.ph-status__seg--right { border-right: 0; border-left: var(--stroke-hair) solid var(--line); }
+.ph-status__echo { padding: 0 var(--space-2); color: var(--ink); }
+.ph-status.is-alarm { background: var(--err); color: var(--on-err); font-weight: 600; }
+.ph-status.is-alarm .ph-status__mode { background: var(--on-err); color: var(--err); }
+.ph-status.is-alarm .ph-status__seg { border-color: var(--on-err); color: var(--on-err); }
+
+/* ── Tabs ─────────────────────────────────────────── */
+.ph-tabs { display: flex; flex-wrap: wrap; border-bottom: var(--stroke-hair) solid var(--line); background: var(--bg-sunk); }
+.ph-tab {
+  appearance: none; border: 0; border-right: var(--stroke-hair) solid var(--line); background: transparent; font: inherit;
+  color: var(--ink-muted); padding: var(--space-1) var(--space-2); line-height: var(--row); cursor: pointer; text-decoration: none;
+}
+.ph-tab b { color: var(--ink-muted); font-weight: 400; margin-right: 1ch; }
+.ph-tab:hover { color: var(--ink); background: var(--bg); }
+.ph-tab[aria-selected="true"] { color: var(--ink); font-weight: 600; background: var(--bg); box-shadow: inset 0 calc(var(--stroke-focus) * -1) 0 var(--accent); }
+.ph-tab[aria-selected="true"] b { color: var(--accent); font-weight: 600; }
+.ph-tab .is-flag { color: var(--warn); margin-left: 1ch; }
+
+/* ── Button ───────────────────────────────────────── */
+.ph-btn {
+  appearance: none; font: inherit; cursor: pointer; display: inline-block; white-space: nowrap;
+  padding: var(--space-1) var(--space-2); line-height: var(--row); border-radius: var(--radius-0); text-decoration: none;
+  background: transparent; color: var(--ink); border: var(--stroke-hair) solid var(--line-strong);
+}
+.ph-btn::before { content: "[\00a0"; color: var(--ink-faint); }
+.ph-btn::after { content: "\00a0]"; color: var(--ink-faint); }
+.ph-btn u { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: var(--stroke-focus); font-weight: 600; }
+.ph-btn:hover { background: var(--bg-select); }
+.ph-btn:active { transform: translate(1px, 1px); }
+.ph-btn--primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: var(--lift); font-weight: 600; }
+.ph-btn--primary::before, .ph-btn--primary::after { color: var(--on-accent); }
+.ph-btn--primary:hover { background: var(--accent); }
+.ph-btn--primary:active { box-shadow: none; transform: translate(4px, 4px); }
+.ph-btn--ghost { border-color: transparent; }
+.ph-btn--danger { color: var(--err); border-color: var(--err); }
+.ph-btn[disabled] { color: var(--ink-faint); border-color: var(--line); cursor: not-allowed; box-shadow: none; background: transparent; }
+
+/* ── Keycap ───────────────────────────────────────── */
+.ph-key {
+  display: inline-block; min-width: 2.2ch; padding: 0 var(--space-1); text-align: center;
+  font-family: var(--font-ui); font-size: 0.75rem; line-height: 1rem; font-weight: 400; color: var(--ink);
+  border: var(--stroke-hair) solid var(--line-strong); border-bottom-width: 2px; border-radius: var(--radius-1); background: var(--bg-raised);
+}
+.ph-keys { display: inline-flex; gap: 2px; align-items: center; }
+.ph-keyhint { color: var(--ink-muted); font-size: 0.75rem; display: inline-flex; gap: var(--space-2); align-items: center; text-decoration: none; }
+
+/* ── Guide: the keyboard's marking menu ───────────── */
+.ph-guide {
+  background: var(--bg-raised); border: var(--stroke-double) double var(--mode-command); box-shadow: var(--lift);
+  padding: var(--space-2) var(--space-3) var(--space-3); max-width: 100%;
+}
+.ph-guide__head { display: flex; gap: var(--space-2); align-items: center; color: var(--ink-muted); font-size: 0.75rem; padding-bottom: var(--space-2); }
+.ph-guide__head b { color: var(--ink); font-weight: 600; }
+.ph-guide__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--measure-guide), 1fr)); gap: var(--space-1) var(--space-4); }
+.ph-guide__item { display: flex; gap: var(--space-2); align-items: center; color: var(--ink); white-space: nowrap; }
+.ph-guide__item.is-group { font-weight: 600; }
+.ph-guide__item.is-group::after { content: "…"; color: var(--ink-muted); margin-left: -0.5ch; }
+.ph-guide__item.is-off { color: var(--ink-faint); }
+
+/* ── Prompt ───────────────────────────────────────── */
+.ph-field { display: grid; gap: var(--space-1); }
+.ph-field__label { color: var(--ink-muted); font-size: 0.75rem; line-height: 1rem; }
+.ph-prompt {
+  display: flex; align-items: center; gap: 1ch; padding: var(--space-1) var(--space-2); line-height: var(--row);
+  background: var(--bg-sunk); border: var(--stroke-hair) solid var(--line-strong);
+}
+.ph-prompt::before { content: "›"; color: var(--ink-muted); }
+.ph-prompt input { all: unset; flex: 1; min-width: 0; font: inherit; color: var(--ink); caret-color: var(--mode-insert); }
+.ph-prompt input::placeholder { color: var(--ink-faint); }
+.ph-prompt:focus-within { border-color: var(--focus); box-shadow: inset 0 0 0 var(--stroke-hair) var(--focus); }
+.ph-field__help { color: var(--ink-muted); font-size: 0.75rem; line-height: 1rem; min-height: 1rem; }
+.ph-field.is-error .ph-prompt { border-color: var(--err); box-shadow: inset 0 0 0 var(--stroke-hair) var(--err); }
+.ph-field.is-error .ph-field__help { color: var(--err); }
+
+/* ── Menu ─────────────────────────────────────────── */
+.ph-menu { list-style: none; margin: 0; padding: var(--space-1) 0; background: var(--bg-raised); border: var(--stroke-hair) solid var(--line-strong); min-width: min(var(--measure-menu), 100%); box-shadow: var(--lift); }
+.ph-menu__item { display: block; position: relative; padding: 0 var(--space-2) 0 calc(var(--space-2) + 2ch); min-height: 1.5rem; line-height: 1.5rem; white-space: nowrap; overflow: hidden; cursor: pointer; color: var(--ink); text-decoration: none; }
+.ph-menu__item::before { content: ""; position: absolute; left: var(--space-2); }
+.ph-menu__item:hover, .ph-menu__item[aria-selected="true"] { background: var(--bg-select); }
+.ph-menu__item[aria-selected="true"]::before { content: "▸"; color: var(--accent); }
+.ph-menu__meta { float: right; margin-left: 2ch; color: var(--ink-muted); }
+.ph-menu__item[aria-disabled="true"] { color: var(--ink-faint); cursor: default; background: transparent; }
+.ph-menu__sep { height: var(--stroke-hair); margin: var(--space-1) var(--space-2); background: var(--line); }
+.ph-menu__group { padding: var(--space-1) var(--space-2) 0; color: var(--ink-muted); font-size: 0.75rem; font-weight: 600; letter-spacing: .08em; }
+
+/* ── Command palette ──────────────────────────────── */
+.ph-palette { width: var(--measure-palette); max-width: 100%; background: var(--bg-raised); border: var(--stroke-double) double var(--mode-command); box-shadow: var(--lift); }
+.ph-palette .ph-prompt { border: 0; border-bottom: var(--stroke-hair) solid var(--line); padding: var(--space-2); background: var(--bg-raised); box-shadow: none; }
+.ph-palette .ph-menu { border: 0; box-shadow: none; background: transparent; min-width: 0; }
+.ph-palette mark { background: transparent; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: var(--stroke-focus); }
+.ph-palette__pin { color: var(--ink-muted); }
+.ph-palette__foot { display: flex; gap: var(--space-4); padding: var(--space-1) var(--space-2); border-top: var(--stroke-hair) solid var(--line); flex-wrap: wrap; }
+
+/* ── Notify ───────────────────────────────────────── */
+.ph-notify { display: grid; grid-template-columns: 2ch 1fr auto; gap: 0 1ch; width: var(--measure-toast); max-width: 100%; padding: var(--space-2) var(--space-3); background: var(--bg-raised); border: var(--stroke-hair) solid var(--line-strong); box-shadow: var(--lift); }
+.ph-notify__glyph { color: var(--info); }
+.ph-notify__title { color: var(--ink); font-weight: 600; }
+.ph-notify__time { color: var(--ink-muted); font-size: 0.75rem; }
+.ph-notify__body { grid-column: 2 / 4; color: var(--ink-muted); }
+.ph-notify--ok .ph-notify__glyph { color: var(--ok); }
+.ph-notify--warn .ph-notify__glyph { color: var(--warn); }
+.ph-notify--err { border-color: var(--err); }
+.ph-notify--err .ph-notify__glyph, .ph-notify--err .ph-notify__title { color: var(--err); }
+
+/* ── Gauge ────────────────────────────────────────── */
+.ph-gauge { display: grid; grid-template-columns: 10ch 1fr 7ch; gap: 1ch; align-items: center; }
+.ph-gauge__label { color: var(--ink-muted); }
+.ph-gauge__bar {
+  height: 0.75rem; border: var(--stroke-hair) solid var(--line-strong);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 0.4375rem, var(--bg) 0.4375rem 0.5rem),
+    linear-gradient(90deg, var(--ink-muted) var(--v, 0%), var(--bg-sunk) var(--v, 0%));
+}
+.ph-gauge__value { text-align: right; }
+.ph-gauge.is-warn .ph-gauge__value { color: var(--warn); }
+.ph-gauge.is-err .ph-gauge__value { color: var(--err); font-weight: 600; }
+.ph-gauge.is-warn .ph-gauge__bar { background: repeating-linear-gradient(90deg, transparent 0 0.4375rem, var(--bg) 0.4375rem 0.5rem), linear-gradient(90deg, var(--warn) var(--v, 0%), var(--bg-sunk) var(--v, 0%)); }
+.ph-gauge.is-err .ph-gauge__bar { background: repeating-linear-gradient(90deg, transparent 0 0.4375rem, var(--bg) 0.4375rem 0.5rem), linear-gradient(90deg, var(--err) var(--v, 0%), var(--bg-sunk) var(--v, 0%)); }
+
+/* ── Screen: costume ──────────────────────────────── */
+.ph-crt { position: relative; background: var(--bg-sunk); color: var(--accent); overflow: hidden; }
+.ph-crt .crt, .ph-crt .crt-lg { text-shadow: var(--glow); }
+.ph-crt::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: var(--layer-costume);
+  background: repeating-linear-gradient(180deg, transparent 0 2px, var(--bg-sunk) 2px 3px); opacity: .35;
+}
+.ph-crt--flicker { animation: ph-flicker 4s steps(1) infinite; }
+@keyframes ph-flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .92; } 98% { opacity: .97; } }
+
+/* ── Motion ───────────────────────────────────────────
+   Discrete actions: no transition, anywhere above. Continuous gestures follow the hand (no easing to add).
+   A spatial change the person did not steer may use .ph-move, so the eye can follow it. */
+.ph-move { transition: transform 180ms linear, width 180ms linear, height 180ms linear, top 180ms linear, left 180ms linear; }
+
+@media (pointer: coarse) {
+  .ph-btn, .ph-tab { padding-block: 0.75rem; }
+  .ph-menu__item { min-height: 2.75rem; line-height: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph *, .ph *::before, .ph *::after { animation: none !important; transition: none !important; }
+}
