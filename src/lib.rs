@@ -293,7 +293,7 @@ impl App {
         }
         if shown.is_empty() {
             html = "<li class=\"ph-menu__item\" role=\"option\" aria-disabled=\"true\">\
-                    No such command. Yet.</li>"
+                    There is no such command.</li>"
                 .into();
             self.input.remove_attribute("aria-activedescendant")?;
         } else {

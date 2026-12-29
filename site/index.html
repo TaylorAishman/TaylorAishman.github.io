@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taylor Aishman · robotics engineer</title>
-<meta name="description" content="Taylor Aishman, robotics deployment engineer in Greenville, SC. Resume and current projects in Rust, Python and embedded systems.">
+<meta name="description" content="Taylor Aishman, robotics deployment engineer in Greenville, SC. Read the resume and see the current projects.">
 <meta property="og:title" content="Taylor Aishman">
 <meta property="og:description" content="Robotics deployment engineer. Resume and current projects.">
 <meta property="og:type" content="website">
@@ -38,7 +38,7 @@
     </svg>
     <div class="hero__text">
       <h1 id="name" class="display-xl">Taylor Aishman</h1>
-      <p class="prose">Robotics deployment engineer in Greenville, South Carolina. I take mobile manipulators and autonomous forklifts from installation to daily use, and find out why they stop. In my own time I write Rust: a trading system, an e‑ink desk terminal and a space game.</p>
+      <p class="prose">I am a robotics deployment engineer in Greenville, South Carolina. I install mobile manipulators, help customers use them each day, and find out why they stop. In my own time, I write Rust. My projects include a trading system, an e‑ink desk terminal and a space game.</p>
       <p class="actions">
         <a class="ph-btn ph-btn--primary" href="#projects">See projects</a>
         <a class="ph-btn" href="#resume">Read resume</a>
@@ -54,11 +54,11 @@
       <article class="ph-pane is-active">
         <h3 class="ph-pane__title">AlgoTradingPlatform</h3>
         <p class="state"><span class="ok">✓</span> paper trading since 2026-12-03</p>
-        <p class="prose-sm">A paper-trading system for systematic strategies on Alpaca. It downloads daily market data, backtests and validates a strategy, then trades it on a paper account once a day.</p>
+        <p class="prose-sm">This system trades on a paper account at Alpaca. No real money is at risk. Each day, it downloads market data. Before a strategy can trade, the system tests it on old data.</p>
         <ul class="prose-sm">
-          <li>The same engine makes every decision in backtest, dry run and paper trading.</li>
-          <li>An owner gate opens one stage at a time, from backtest to full paper trading.</li>
-          <li>The first strategy is time-series momentum, after Moskowitz, Ooi and Pedersen (2012).</li>
+          <li>The same code makes each decision in tests on old data and in paper trading.</li>
+          <li>The owner must open each stage, from the first test to full paper trading.</li>
+          <li>The first strategy is time-series momentum, from a 2012 paper by Moskowitz, Ooi and Pedersen.</li>
         </ul>
         <p class="meta"><span>Rust, SQLite</span><a href="https://github.com/TaylorAishman/AlgoTradingPlatform">Source on GitHub</a></p>
       </article>
@@ -66,42 +66,42 @@
       <article class="ph-pane">
         <h3 class="ph-pane__title">ESP32-DesktopTerminal</h3>
         <p class="state"><span class="info">●</span> in progress</p>
-        <p class="prose-sm">A desk terminal on a 7.5-inch e-ink panel. Four buttons pick one of four pages: home, weather, news and finance.</p>
+        <p class="prose-sm">This desk terminal has a 7.5-inch e‑ink panel. Four buttons show four pages: home, weather, news and finance.</p>
         <ul class="prose-sm">
-          <li>Runs on an ESP32 with 4 MB of flash and about 520 KB of memory.</li>
-          <li>The design redraws the panel only when its content has changed.</li>
+          <li>It operates on an ESP32 with 4 MB of flash and approximately 520 KB of memory.</li>
+          <li>By design, the panel changes only when the content changes.</li>
         </ul>
         <p class="meta"><span>Rust, C, ESP32</span><a href="https://github.com/TaylorAishman/ESP32-DesktopTerminal">Source on GitHub</a></p>
       </article>
 
       <article class="ph-pane">
         <h3 class="ph-pane__title">Untitled space game</h3>
-        <p class="state"><span class="info">●</span> in development, not playable yet</p>
-        <p class="prose-sm">A single-player space game with real physics. You play an AI that acts only through the hardware it designs and the programs it writes.</p>
+        <p class="state"><span class="info">●</span> in development, you cannot play it yet</p>
+        <p class="prose-sm">This is a space game with real physics for one player. You are an AI. You act only through the hardware that you design and the programs that you write.</p>
         <ul class="prose-sm">
           <li>All game code is Rust. Godot draws the picture, plays the sound and reads the keys.</li>
-          <li>The simulation is deterministic, so a game can be replayed exactly from its inputs.</li>
+          <li>The same inputs always give the same result, so you can replay a game exactly.</li>
         </ul>
         <p class="meta"><span>Rust, Godot</span><span>○ private repository</span></p>
       </article>
 
       <article class="ph-pane">
         <h3 class="ph-pane__title">agent-devkit</h3>
-        <p class="state"><span class="ok">✓</span> working</p>
-        <p class="prose-sm">A Claude Code plugin that turns a goal and its reference documents into tested, reviewed and merged code.</p>
+        <p class="state"><span class="ok">✓</span> in use</p>
+        <p class="prose-sm">This is a Claude Code plugin. You give it a goal and reference documents. It writes the code, tests it, reviews it and merges it.</p>
         <ul class="prose-sm">
-          <li>Asks its questions once, then designs, builds, reviews and lands the work in parallel.</li>
-          <li>Writes and locks the acceptance tests before the code.</li>
-          <li>Keeps all state in git, so a run can stop and resume at any point.</li>
+          <li>It asks all its questions at the start. Then it does the work in parallel.</li>
+          <li>It writes and locks the tests before it writes the code.</li>
+          <li>It keeps all its data in git, so you can stop and start the work at any time.</li>
         </ul>
         <p class="meta"><span>Python, shell</span><span>○ private repository</span></p>
       </article>
 
       <article class="ph-pane">
         <h3 class="ph-pane__title">Omnia</h3>
-        <p class="state"><span class="muted">○</span> just started</p>
-        <p class="prose-sm">An all-in-one AI agent kit. The repository is little more than a name so far.</p>
-        <p class="meta"><span>Early days</span><a href="https://github.com/TaylorAishman/Omnia">Repository on GitHub</a></p>
+        <p class="state"><span class="muted">○</span> new</p>
+        <p class="prose-sm">This will be a kit for AI agents. The repository contains almost nothing yet.</p>
+        <p class="meta"><span>No code yet</span><a href="https://github.com/TaylorAishman/Omnia">Repository on GitHub</a></p>
       </article>
 
     </div>
@@ -110,46 +110,46 @@
   <section id="resume" aria-labelledby="resume-h">
     <h2 id="resume-h" class="display-md"><span class="print-only">Taylor Aishman · </span>Resume</h2>
     <p class="print-only"><a href="https://tayloraishman.github.io">tayloraishman.github.io</a> · <a href="https://github.com/TaylorAishman">github.com/TaylorAishman</a> · <a href="https://www.linkedin.com/in/tayloraishman/">linkedin.com/in/tayloraishman</a></p>
-    <p class="prose">Robotics engineer who leads strategic customer programs from deployment through adoption, translating field evidence into executive decisions, product priorities and measurable fleet performance. Combines cross-functional leadership across Product, R&amp;D, Systems, Solutions and Sales with mobile-manipulator and AGV expertise, fleet analytics and root-cause engineering.</p>
+    <p class="prose">I am a robotics engineer. I manage customer programs from installation to daily use. I collect data in the field, and customers, executives and product teams use it to make decisions. I know mobile manipulators, automated guided vehicles (AGVs), fleet data and root-cause analysis.</p>
 
     <h3 class="sub">Experience</h3>
 
     <article class="job">
       <header><h4>Robotics Deployment Engineer</h4><p>Pickle Robot Co.<span class="print-only"> · </span><br>Greenville, SC<span class="print-only"> · </span><br>July 2025 to present</p></header>
       <ul class="prose-sm">
-        <li><strong>Strategic account leadership.</strong> Own a high-priority, multi-site customer program spanning three deployments, three business units and five mobile manipulators. Direct two deployment engineers supporting 20-hour weekday operations.</li>
-        <li><strong>Customer adoption and value.</strong> Increased robot utilization from approximately 2 to 6+ hours per shift by redesigning operator practices, robot workflows and integration with site processes and third-party automation.</li>
-        <li><strong>Executive program management.</strong> Lead weekly operating reviews and monthly program reviews with site leaders, customer executives and internal leadership, converting fleet KPIs, downtime drivers and operator performance into decisions and priorities.</li>
-        <li><strong>Fleet reliability.</strong> Track, triage and resolve recurring perception degradation by quantifying heat-driven stereo-camera divergence, point-cloud degradation and intermittent vision-data corruption. Document mitigations for Deployment, R&amp;D and customer teams.</li>
-        <li><strong>Product strategy.</strong> Translate time studies, field evidence, and alpha and beta evaluations of hardware retrofits and software into next-generation requirements with Systems Engineering and Product.</li>
-        <li><strong>Data automation.</strong> Converted a 400,000-SKU freight profile into fleet-ready configuration data with Python, eliminating manual setup for eligible freight and reducing operator configuration errors.</li>
-        <li><strong>Enablement and growth.</strong> Trained and certified 15 operators, 4 corporate trainers and 8 maintenance technicians. Support Sales and Solutions through technical demonstrations, site tours, discovery and expansion planning.</li>
+        <li><strong>Customer program.</strong> I manage a program with three deployments, three business units and five mobile manipulators. It has a high priority. I also manage two deployment engineers. We support operations for 20 hours each weekday.</li>
+        <li><strong>Robot use.</strong> At first, the robots worked for approximately 2 hours in each shift. Now they work for 6 hours or more. I changed the operator procedures, the robot workflows and the connections to site processes and other automation.</li>
+        <li><strong>Reviews.</strong> Each week, I hold a review of operations. Each month, I hold a review of the program. Site leaders, customer executives and our leaders attend. We use fleet data, causes of downtime and operator performance to set priorities.</li>
+        <li><strong>Fleet reliability.</strong> I find and correct robot vision faults that occur again and again. I measured the effect of heat on the stereo cameras and the point cloud. I also measured faults that corrupt the vision data. I write the solutions for the deployment, R&amp;D and customer teams.</li>
+        <li><strong>Product requirements.</strong> I do time studies and tests of alpha and beta hardware and software. With Systems Engineering and Product, I use the results to write requirements for the next generation of robots.</li>
+        <li><strong>Data automation.</strong> I wrote Python code that changes a list of 400,000 freight items (SKUs) into robot configuration data. Operators do not set up the applicable freight manually, and they make fewer configuration errors.</li>
+        <li><strong>Training and sales.</strong> I trained and certified 15 operators, 4 corporate trainers and 8 maintenance technicians. I help Sales and Solutions with demonstrations, site tours and plans for more work.</li>
       </ul>
     </article>
 
     <article class="job">
       <header><h4>Robotics Implementation Engineer I</h4><p>ArcBest Technologies<span class="print-only"> · </span><br>Fort Smith, AR<span class="print-only"> · </span><br>January 2025 to July 2025</p></header>
       <ul class="prose-sm">
-        <li><strong>Customer launch and fleet readiness.</strong> Maintained deployment readiness for a semi-autonomous forklift AGV fleet by resolving hardware, autonomy, navigation, localization and network failures onsite.</li>
-        <li><strong>Navigation reliability.</strong> Restored accurate routing after identifying LiDAR map distortion through telemetry and observability data and remapping affected areas.</li>
-        <li><strong>Operational risk reduction.</strong> Reduced collision risk during connectivity loss by mapping facility Wi-Fi dead zones, revising AGV workflows and coordinating router deployment as the permanent correction.</li>
-        <li><strong>Training and knowledge transfer.</strong> Prepared third-party and onsite teleoperators for customer go-live through training and certification. Wrote root-cause and mitigation documentation for field and R&amp;D teams.</li>
+        <li><strong>Fleet readiness.</strong> I kept a fleet of semi-autonomous forklifts (AGVs) ready for use. At the site, I corrected faults in hardware, autonomy, navigation, localization and networks.</li>
+        <li><strong>Navigation.</strong> I used telemetry to find errors in the LiDAR map. I mapped those areas again, and the AGVs then followed the correct routes.</li>
+        <li><strong>Collision risk.</strong> The AGVs lost the Wi-Fi signal in some areas of the site. I made a map of these areas and changed the AGV workflows to decrease the risk of collision. I also coordinated the installation of routers, which was the permanent solution.</li>
+        <li><strong>Training.</strong> I trained and certified remote operators from the site and from other companies before the customer started operations. I wrote reports for the field and R&amp;D teams about the causes of faults and their solutions.</li>
       </ul>
     </article>
 
     <article class="job">
       <header><h4>Software Development Intern</h4><p>University of Arkansas for Medical Sciences<span class="print-only"> · </span><br>Little Rock, AR<span class="print-only"> · </span><br>May 2023 to December 2023</p></header>
       <ul class="prose-sm">
-        <li><strong>Large-scale data automation.</strong> Automated ingestion, quality filtering and warehousing of 2.4M+ <i>Salmonella</i> genomes by building a Python and Bash pipeline on the Pinnacle HPC.</li>
-        <li><strong>Analytical modeling.</strong> Applied genome coverage and quality thresholds and trained a hidden Markov model to identify novel <i>Salmonella</i> strains in Arkansas poultry facilities.</li>
+        <li><strong>Data pipeline.</strong> I wrote a Python and Bash pipeline on the Pinnacle HPC. It collected more than 2.4 million <i>Salmonella</i> genomes, removed data of low quality and stored the other data for research.</li>
+        <li><strong>Model.</strong> I set limits for genome coverage and quality. Then I trained a hidden Markov model to find new <i>Salmonella</i> strains in Arkansas poultry facilities.</li>
       </ul>
     </article>
 
     <article class="job">
       <header><h4>Undergraduate Researcher</h4><p>Hendrix College, Department of Chemistry<span class="print-only"> · </span><br>Conway, AR<span class="print-only"> · </span><br>May 2022 to September 2022</p></header>
       <ul class="prose-sm">
-        <li><strong>Compute acceleration.</strong> Reduced lab-wide compute lead time by months by building a Python and Bash pipeline that automated and parallelized hundreds of thousands of molecular-simulation experiments across eight experimental opioid agonists.</li>
-        <li><strong>Analysis reliability.</strong> Identified and corrected invalid molecular-orbital calculations before results were propagated.</li>
+        <li><strong>Faster calculations.</strong> I wrote a Python and Bash pipeline that did hundreds of thousands of molecular simulations in parallel. The simulations examined eight experimental opioid agonists. The pipeline decreased the calculation time of the laboratory by months.</li>
+        <li><strong>Correct results.</strong> I found and corrected molecular-orbital calculations that were not valid. This prevented errors in the subsequent analysis.</li>
       </ul>
     </article>
 
@@ -161,8 +161,8 @@
 
     <h3 class="sub">Skills</h3>
     <dl class="skills">
-      <dt>Customer and program</dt><dd class="prose-sm">Strategic account management, executive communication, program reviews, customer adoption, training, cross-functional leadership</dd>
-      <dt>Robotics and systems</dt><dd class="prose-sm">Mobile manipulators, AMR and AGV systems, autonomy troubleshooting, LiDAR localization, stereo vision, fleet health, root-cause analysis, systems integration</dd>
+      <dt>Customer and program</dt><dd class="prose-sm">Account management, communication with executives, program reviews, customer adoption, training, work with many teams</dd>
+      <dt>Robotics and systems</dt><dd class="prose-sm">Mobile manipulators, AMR and AGV systems, autonomy faults, LiDAR localization, stereo vision, fleet health, root-cause analysis, systems integration</dd>
       <dt>Programming and data</dt><dd class="prose-sm">Python, C++, C, Rust, Bash, SQL, Pandas, NumPy, PyTorch</dd>
       <dt>Tools</dt><dd class="prose-sm">Linux, Docker, Git, Foxglove, Grafana, Schrödinger</dd>
     </dl>
