@@ -42,8 +42,8 @@ static COMMANDS: [Command; 8] = [
     command("c", "commands", Action::Palette),
 ];
 
-/// The small labyrinth from `favicon.svg`, on a grid of 16 cells.
-const ICON: &str = "M0 1h1v5h-1zM0 9h1v5h-1zM0 6h3v1h-3zM0 8h3v1h-3zM0 14h7v1h-7zM0 0h15v1h-15zM2 3h1v3h-1zM2 9h1v3h-1zM2 12h5v1h-5zM2 2h11v1h-11zM4 5h1v5h-1zM4 10h3v1h-3zM4 4h7v1h-7zM6 11h1v1h-1zM6 6h3v3h-3zM8 9h1v1h-1zM8 13h1v1h-1zM8 10h3v1h-3zM8 12h5v1h-5zM8 14h7v1h-7zM10 5h1v1h-1zM10 9h1v1h-1zM10 6h3v1h-3zM10 8h3v1h-3zM12 3h1v3h-1zM12 9h1v3h-1zM14 1h1v13h-1z";
+/// The monogram from `favicon.svg`, on a grid of 16 cells.
+const ICON: &str = "M0 0H16V16H0ZM2 2V4H4V14H6V4H9V14H11V10H12V14H14V2ZM11 4H12V8H11Z";
 
 const GUIDE_DELAY_MS: i32 = 400;
 const ECHO_MS: i32 = 4000;

@@ -6,7 +6,7 @@ Personal site: current projects and resume. The text is plain HTML. The keys, co
 | --- | --- |
 | `site/index.html` | All of the text |
 | `site/site.css` | Layout, and a print style that prints only the resume |
-| `site/logo.svg` | The mark: the path of the Chartres labyrinth on a cell grid. `favicon.svg` and `apple-touch-icon.png` use a smaller labyrinth. The page draws the mark and the tab icon in the colors of the current theme |
+| `site/logo.svg` | The seal: a three-circuit labyrinth around the initials, on a cell grid. `favicon.svg` has the initials only. The page draws the mark and the tab icon in the colors of the current theme |
 | `site/phosphor/` | The Phosphor design system: copies of `tokens.css` and `components/bundle.css`. Do not edit them here |
 | `src/lib.rs` | The interactive layer |
 | `build.sh` | Builds the site into `dist/`. It installs `wasm-bindgen` if it is missing |
