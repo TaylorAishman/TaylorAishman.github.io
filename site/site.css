@@ -17,10 +17,10 @@ nav.ph-tabs { position: sticky; top: 0; z-index: var(--layer-float); }
 .ph-tab[aria-current] b { color: var(--accent); font-weight: 600; }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: var(--space-10); align-items: center; }
-.hero__art { grid-column: 2; grid-row: 1; width: 100%; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: var(--space-10); align-items: center; }
+/* 48 cells: 6 px each here, 2 px each on a narrow screen. */
+.hero__art { grid-column: 2; grid-row: 1; width: 18rem; box-sizing: content-box; border: var(--stroke-hair) solid var(--line-strong); }
 .hero__text { grid-column: 1; grid-row: 1; display: grid; gap: var(--space-5); }
-.hero__art { fill: var(--accent); }
 .actions, .links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 
 /* Projects */

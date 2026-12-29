@@ -6,7 +6,7 @@ Personal site: current projects and resume. The text is plain HTML. The keys, co
 | --- | --- |
 | `site/index.html` | All of the text |
 | `site/site.css` | Layout, and a print style that prints only the resume |
-| `site/logo.svg` | The ouroboros mark. `favicon.svg` and `apple-touch-icon.png` use a heavier cut for small sizes |
+| `site/logo.svg` | The ouroboros mark. `favicon.svg` and `apple-touch-icon.png` use a 16-cell version. Colors: Wada plate 243 |
 | `site/phosphor/` | The Phosphor design system: copies of `tokens.css` and `components/bundle.css`. Do not edit them here |
 | `src/lib.rs` | The interactive layer |
 | `build.sh` | Builds the site into `dist/`. It installs `wasm-bindgen` if it is missing |
