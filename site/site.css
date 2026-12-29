@@ -99,5 +99,5 @@ dialog.ph-palette::backdrop { background: transparent; }
   .skills dt { font-size: 0.8125rem; font-weight: 600; color: var(--ink); }
   .skills dt::after { content: ": "; }
   .skills dd::after { content: "\A"; white-space: pre; }
-  .ph .prose, .ph .prose-sm { max-width: none; font-size: 0.8125rem; line-height: 1.25rem; }
+  .ph .prose, .ph .prose-sm { max-width: none; font-size: 0.8125rem; line-height: 1.125rem; }
 }
