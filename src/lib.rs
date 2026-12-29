@@ -311,26 +311,13 @@ impl App {
         self.run(command.action)
     }
 
-    // Page: keys, current section, active project
+    // Page: keys and current section
 
     fn start_page(&'static self) -> Result {
         on(&self.document, "keydown", |event| self.key(event.unchecked_ref()))?;
         on(&self.window, "scroll", |_| self.locate())?;
         on(&self.window, "resize", |_| self.locate())?;
-        self.locate()?;
-
-        for pane in all(&self.document, ".grid .ph-pane")? {
-            for kind in ["pointerenter", "focusin"] {
-                let active = pane.clone();
-                on(&pane, kind, move |_| {
-                    for other in all(&self.document, ".grid .is-active")? {
-                        other.class_list().remove_1("is-active")?;
-                    }
-                    active.class_list().add_1("is-active")
-                })?;
-            }
-        }
-        Ok(())
+        self.locate()
     }
 
     fn key(&'static self, event: &KeyboardEvent) -> Result {
@@ -358,7 +345,7 @@ impl App {
             }
             if key == " " && !within("#guide") {
                 event.prevent_default();
-                return self.close_guide();
+                return if event.repeat() { Ok(()) } else { self.close_guide() };
             }
             return Ok(());
         }
@@ -368,7 +355,7 @@ impl App {
         match key.as_str() {
             " " if !event.shift_key() => {
                 event.prevent_default();
-                self.lead(GUIDE_DELAY_MS)
+                if event.repeat() { Ok(()) } else { self.lead(GUIDE_DELAY_MS) }
             }
             ":" => {
                 event.prevent_default();

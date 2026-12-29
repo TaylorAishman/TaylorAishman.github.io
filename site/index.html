@@ -3,23 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taylor Aishman · robotics engineer</title>
-<meta name="description" content="Taylor Aishman, robotics deployment engineer in Greenville, SC. Read the resume and see the current projects.">
+<title>Taylor Aishman · Forward Deployed Engineer</title>
+<meta name="description" content="Taylor Aishman, Forward Deployed Engineer at Rivet Industries. Bay Area, California. Projects and resume.">
+<link rel="canonical" href="https://tayloraishman.github.io/">
 <meta property="og:title" content="Taylor Aishman">
-<meta property="og:description" content="Robotics deployment engineer. Resume and current projects.">
+<meta property="og:description" content="Forward Deployed Engineer, Rivet Industries. Projects and resume.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://tayloraishman.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%231a1813' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23f0c967' d='M4 3h8v10H4z'/%3E%3C/svg%3E">
 <script>try { const t = localStorage.getItem('cartridge'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 <link rel="stylesheet" href="phosphor/tokens.css">
 <link rel="stylesheet" href="phosphor/bundle.css">
-<!-- Real semibold and italic for the reading face. Faked bold prints as repeated text in a PDF. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,600;1,400&display=swap">
+<!-- All font faces that the site uses. Real semibold and italic: faked bold prints as repeated text in a PDF. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Martian+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="site.css">
 </head>
 <body class="ph" data-mode="normal">
 
 <nav class="ph-tabs" aria-label="Sections">
-  <a class="ph-tab" href="#home" aria-current="true"><b>1</b>home</a>
+  <a class="ph-tab" href="#home"><b>1</b>home</a>
   <a class="ph-tab" href="#projects"><b>2</b>projects</a>
   <a class="ph-tab" href="#resume"><b>3</b>resume</a>
 </nav>
@@ -38,7 +41,7 @@
     </svg>
     <div class="hero__text">
       <h1 id="name" class="display-xl">Taylor Aishman</h1>
-      <p class="prose">I am a robotics deployment engineer in Greenville, South Carolina. I install mobile manipulators, help customers use them each day, and find out why they stop. In my own time, I write Rust. My projects include a trading system, an e‑ink desk terminal and a space game.</p>
+      <p class="prose">Forward Deployed Engineer, Rivet Industries<br>Bay Area, California</p>
       <p class="actions">
         <a class="ph-btn ph-btn--primary" href="#projects">See projects</a>
         <a class="ph-btn" href="#resume">Read resume</a>
@@ -51,36 +54,40 @@
     <h2 id="projects-h" class="display-md">Projects</h2>
     <div class="grid">
 
-      <article class="ph-pane is-active">
+      <article class="ph-pane">
         <h3 class="ph-pane__title">AlgoTradingPlatform</h3>
         <p class="state"><span class="ok">✓</span> paper trading since 2026-12-03</p>
-        <p class="prose-sm">This system trades on a paper account at Alpaca. No real money is at risk. Each day, it downloads market data. Before a strategy can trade, the system tests it on old data.</p>
+        <p class="prose-sm">Software for systematic trading on an Alpaca paper account. It downloads daily market data, backtests and validates a strategy, then sends paper orders. No real money is at risk.</p>
         <ul class="prose-sm">
-          <li>The same code makes each decision in tests on old data and in paper trading.</li>
-          <li>The owner must open each stage, from the first test to full paper trading.</li>
-          <li>The first strategy is time-series momentum, from a 2012 paper by Moskowitz, Ooi and Pedersen.</li>
+          <li>The same event engine makes each decision in backtests, dry runs and paper trading.</li>
+          <li>An independent vectorized calculation must give the same equity as the event engine.</li>
+          <li>Validation includes the deflated Sharpe ratio and the probability of backtest overfitting.</li>
+          <li>Trading halts on a 3% daily loss, a 15% drawdown or a reconciliation mismatch.</li>
+          <li>The first strategy is time-series momentum (Moskowitz, Ooi and Pedersen, 2012).</li>
         </ul>
         <p class="meta"><span>Rust, SQLite</span><a href="https://github.com/TaylorAishman/AlgoTradingPlatform">Source on GitHub</a></p>
       </article>
 
       <article class="ph-pane">
         <h3 class="ph-pane__title">ESP32-DesktopTerminal</h3>
-        <p class="state"><span class="info">●</span> in progress</p>
-        <p class="prose-sm">This desk terminal has a 7.5-inch e‑ink panel. Four buttons show four pages: home, weather, news and finance.</p>
+        <p class="state"><span class="info">●</span> under construction, buttons do not select pages yet</p>
+        <p class="prose-sm">Firmware for a desk terminal with a 7.5-inch, 800×480 e‑ink panel. The design has four pages: home, weather, news and finance. Each page has its own button.</p>
         <ul class="prose-sm">
-          <li>It operates on an ESP32 with 4 MB of flash and approximately 520 KB of memory.</li>
-          <li>By design, the panel changes only when the content changes.</li>
+          <li>The Rust application runs on ESP-IDF, above a hardware abstraction layer written in C.</li>
+          <li>A PC simulator renders each page. Tests compare the output with golden images.</li>
+          <li>The target is an ESP32 with 4 MB of flash, approximately 520 KB of SRAM and no PSRAM.</li>
         </ul>
-        <p class="meta"><span>Rust, C, ESP32</span><a href="https://github.com/TaylorAishman/ESP32-DesktopTerminal">Source on GitHub</a></p>
+        <p class="meta"><span>Rust, C, ESP-IDF</span><a href="https://github.com/TaylorAishman/ESP32-DesktopTerminal">Source on GitHub</a></p>
       </article>
 
       <article class="ph-pane">
         <h3 class="ph-pane__title">Untitled space game</h3>
-        <p class="state"><span class="info">●</span> in development, you cannot play it yet</p>
-        <p class="prose-sm">This is a space game with real physics for one player. You are an AI. You act only through the hardware that you design and the programs that you write.</p>
+        <p class="state"><span class="info">●</span> early development, not playable</p>
+        <p class="prose-sm">Design for a single-player space game with real physics. The player takes the role of an AI that acts only through the hardware it designs and the programs it writes.</p>
         <ul class="prose-sm">
-          <li>All game code is Rust. Godot draws the picture, plays the sound and reads the keys.</li>
-          <li>The same inputs always give the same result, so you can replay a game exactly.</li>
+          <li>The simulation core, the in-game programming language and the save system exist as first versions. Work on craft, physics and the 3D view has not started.</li>
+          <li>The simulation runs in ticks of 1/64 s. By design, the same initial state, seed and inputs give the same result on every computer.</li>
+          <li>All game code is Rust. Godot supplies graphics, sound and input.</li>
         </ul>
         <p class="meta"><span>Rust, Godot</span><span>○ private repository</span></p>
       </article>
@@ -88,20 +95,21 @@
       <article class="ph-pane">
         <h3 class="ph-pane__title">agent-devkit</h3>
         <p class="state"><span class="ok">✓</span> in use</p>
-        <p class="prose-sm">This is a Claude Code plugin. You give it a goal and reference documents. It writes the code, tests it, reviews it and merges it.</p>
+        <p class="prose-sm">Claude Code plugin that runs a development pipeline. The input is a goal and reference documents. The output is tested, reviewed and merged code.</p>
         <ul class="prose-sm">
-          <li>It asks all its questions at the start. Then it does the work in parallel.</li>
-          <li>It writes and locks the tests before it writes the code.</li>
-          <li>It keeps all its data in git, so you can stop and start the work at any time.</li>
+          <li>Independent work streams run in parallel, each on its own branch and git worktree.</li>
+          <li>The pipeline writes and locks the acceptance tests before it writes the code.</li>
+          <li>All state is in git, so a run can stop and continue at any point.</li>
+          <li>The pipeline stops when it needs a decision from a person.</li>
         </ul>
         <p class="meta"><span>Python, shell</span><span>○ private repository</span></p>
       </article>
 
       <article class="ph-pane">
         <h3 class="ph-pane__title">Omnia</h3>
-        <p class="state"><span class="muted">○</span> new</p>
-        <p class="prose-sm">This will be a kit for AI agents. The repository contains almost nothing yet.</p>
-        <p class="meta"><span>No code yet</span><a href="https://github.com/TaylorAishman/Omnia">Repository on GitHub</a></p>
+        <p class="state"><span class="muted">○</span> no code yet</p>
+        <p class="prose-sm">Planned kit for AI agents.</p>
+        <p class="meta"><a href="https://github.com/TaylorAishman/Omnia">Repository on GitHub</a></p>
       </article>
 
     </div>
@@ -109,49 +117,60 @@
 
   <section id="resume" aria-labelledby="resume-h">
     <h2 id="resume-h" class="display-md"><span class="print-only">Taylor Aishman · </span>Resume</h2>
-    <p class="print-only"><a href="https://tayloraishman.github.io">tayloraishman.github.io</a> · <a href="https://github.com/TaylorAishman">github.com/TaylorAishman</a> · <a href="https://www.linkedin.com/in/tayloraishman/">linkedin.com/in/tayloraishman</a></p>
-    <p class="prose">I am a robotics engineer. I manage customer programs from installation to daily use. I collect data in the field, and customers, executives and product teams use it to make decisions. I know mobile manipulators, automated guided vehicles (AGVs), fleet data and root-cause analysis.</p>
+    <p class="print-only">Bay Area, California · <a href="https://tayloraishman.github.io">tayloraishman.github.io</a> · <a href="https://github.com/TaylorAishman">github.com/TaylorAishman</a> · <a href="https://www.linkedin.com/in/tayloraishman/">linkedin.com/in/tayloraishman</a></p>
 
     <h3 class="sub">Experience</h3>
 
     <article class="job">
-      <header><h4>Robotics Deployment Engineer</h4><p>Pickle Robot Co.<span class="print-only"> · </span><br>Greenville, SC<span class="print-only"> · </span><br>July 2025 to present</p></header>
+      <header><h4>Forward Deployed Engineer</h4><p>Rivet Industries<span class="print-only"> · </span><br>October 2026 to present</p></header>
+    </article>
+
+    <article class="job">
+      <header><h4>Robotics Deployment Engineer</h4><p>Pickle Robot Co.<span class="print-only"> · </span><br>Greenville, SC<span class="print-only"> · </span><br>July 2025 to October 2026</p></header>
       <ul class="prose-sm">
-        <li><strong>Customer program.</strong> I manage a program with three deployments, three business units and five mobile manipulators. It has a high priority. I also manage two deployment engineers. We support operations for 20 hours each weekday.</li>
-        <li><strong>Robot use.</strong> At first, the robots worked for approximately 2 hours in each shift. Now they work for 6 hours or more. I changed the operator procedures, the robot workflows and the connections to site processes and other automation.</li>
-        <li><strong>Reviews.</strong> Each week, I hold a review of operations. Each month, I hold a review of the program. Site leaders, customer executives and our leaders attend. We use fleet data, causes of downtime and operator performance to set priorities.</li>
-        <li><strong>Fleet reliability.</strong> I find and correct robot vision faults that occur again and again. I measured the effect of heat on the stereo cameras and the point cloud. I also measured faults that corrupt the vision data. I write the solutions for the deployment, R&amp;D and customer teams.</li>
-        <li><strong>Product requirements.</strong> I do time studies and tests of alpha and beta hardware and software. With Systems Engineering and Product, I use the results to write requirements for the next generation of robots.</li>
-        <li><strong>Data automation.</strong> I wrote Python code that changes a list of 400,000 freight items (SKUs) into robot configuration data. Operators do not set up the applicable freight manually, and they make fewer configuration errors.</li>
-        <li><strong>Training and sales.</strong> I trained and certified 15 operators, 4 corporate trainers and 8 maintenance technicians. I help Sales and Solutions with demonstrations, site tours and plans for more work.</li>
+        <li><strong>Utilization.</strong> Increased robot utilization from approximately 2 to 6+ hours per shift. Worked with the customer to revise operator procedures, robot workflows and the integration with site processes and third-party automation.</li>
+        <li><strong>Perception.</strong> Diagnosed recurring perception faults across the fleet. Plotted left/right stereo-camera divergence against temperature to measure point-cloud degradation from heat. Identified the root cause of intermittent vision-data corruption. Wrote root-cause and mitigation reports for deployment, R&amp;D and customer teams.</li>
+        <li><strong>Data automation.</strong> Wrote Python code to convert a 400,000-SKU freight profile into robot configuration data. Loaded the data onto the fleet. Eliminated manual setup for in-specification freight and reduced operator configuration errors.</li>
+        <li><strong>Deployment program.</strong> Managed three deployments with five mobile manipulators across three customer business units. Led two deployment engineers and scheduled coverage for 20-hour weekday operations.</li>
+        <li><strong>Field evaluation.</strong> Performed time studies to identify the causes of robot downtime. Tested alpha and beta hardware retrofits and software/UX updates. Supplied field data to Systems Engineering and Product for next-generation robot requirements.</li>
+        <li><strong>Fleet reporting.</strong> Held weekly operations reviews and monthly program reviews with site leaders, customer executives and internal leadership. Reported fleet KPIs, downtime causes and operator performance.</li>
+        <li><strong>Training and demonstrations.</strong> Trained and certified 15 operators, 4 corporate trainers and 8 maintenance technicians. Supported Sales and Solutions Engineering with technical demonstrations and site tours for prospective customers.</li>
       </ul>
     </article>
 
     <article class="job">
       <header><h4>Robotics Implementation Engineer I</h4><p>ArcBest Technologies<span class="print-only"> · </span><br>Fort Smith, AR<span class="print-only"> · </span><br>January 2025 to July 2025</p></header>
       <ul class="prose-sm">
-        <li><strong>Fleet readiness.</strong> I kept a fleet of semi-autonomous forklifts (AGVs) ready for use. At the site, I corrected faults in hardware, autonomy, navigation, localization and networks.</li>
-        <li><strong>Navigation.</strong> I used telemetry to find errors in the LiDAR map. I mapped those areas again, and the AGVs then followed the correct routes.</li>
-        <li><strong>Collision risk.</strong> The AGVs lost the Wi-Fi signal in some areas of the site. I made a map of these areas and changed the AGV workflows to decrease the risk of collision. I also coordinated the installation of routers, which was the permanent solution.</li>
-        <li><strong>Training.</strong> I trained and certified remote operators from the site and from other companies before the customer started operations. I wrote reports for the field and R&amp;D teams about the causes of faults and their solutions.</li>
+        <li><strong>Fleet support.</strong> Diagnosed and corrected hardware, autonomy, navigation, localization and network faults at the customer site on semi-autonomous forklift automated guided vehicles (AGVs). Wrote root-cause and mitigation reports for field and R&amp;D teams.</li>
+        <li><strong>Localization.</strong> Used Foxglove and Grafana telemetry to identify LiDAR map distortion that caused AGVs to lose localization and leave the planned path. Remapped the affected areas and restored accurate routing.</li>
+        <li><strong>Network.</strong> Surveyed the site with a Wi-Fi analyzer and mapped coverage gaps. Revised AGV workflows to reduce collision risk during signal loss. Coordinated router installation with the customer to close the gaps permanently.</li>
+        <li><strong>Teleoperator training.</strong> Designed and delivered courses for remote third-party teleoperators at the Fort Smith test facility before customer go-live. Trained and certified these teleoperators and the customer's onsite teleoperators.</li>
       </ul>
     </article>
 
     <article class="job">
       <header><h4>Software Development Intern</h4><p>University of Arkansas for Medical Sciences<span class="print-only"> · </span><br>Little Rock, AR<span class="print-only"> · </span><br>May 2023 to December 2023</p></header>
       <ul class="prose-sm">
-        <li><strong>Data pipeline.</strong> I wrote a Python and Bash pipeline on the Pinnacle HPC. It collected more than 2.4 million <i>Salmonella</i> genomes, removed data of low quality and stored the other data for research.</li>
-        <li><strong>Model.</strong> I set limits for genome coverage and quality. Then I trained a hidden Markov model to find new <i>Salmonella</i> strains in Arkansas poultry facilities.</li>
+        <li><strong>Genome data.</strong> Built a Python and Bash pipeline to download, quality-filter and store more than 2.4 million <i>Salmonella</i> genomes from the public NCBI database. Ran it on the Pinnacle HPC system.</li>
+        <li><strong>Strain detection.</strong> Filtered the genomes by coverage and quality thresholds. Trained a hidden Markov model to detect novel <i>Salmonella</i> strains in Arkansas poultry facilities.</li>
       </ul>
     </article>
 
     <article class="job">
       <header><h4>Undergraduate Researcher</h4><p>Hendrix College, Department of Chemistry<span class="print-only"> · </span><br>Conway, AR<span class="print-only"> · </span><br>May 2022 to September 2022</p></header>
       <ul class="prose-sm">
-        <li><strong>Faster calculations.</strong> I wrote a Python and Bash pipeline that did hundreds of thousands of molecular simulations in parallel. The simulations examined eight experimental opioid agonists. The pipeline decreased the calculation time of the laboratory by months.</li>
-        <li><strong>Correct results.</strong> I found and corrected molecular-orbital calculations that were not valid. This prevented errors in the subsequent analysis.</li>
+        <li><strong>Molecular simulation.</strong> Built a Python, Bash and Schrödinger pipeline that automated and parallelized hundreds of thousands of molecular simulations. Compared the receptor binding of eight experimental opioid agonists. Reduced compute time by months.</li>
+        <li><strong>Error detection.</strong> Identified and corrected invalid molecular-orbital calculations before downstream analysis.</li>
       </ul>
     </article>
+
+    <div class="print-only">
+      <h3 class="sub">Projects</h3>
+      <ul class="prose-sm">
+        <li><strong>AlgoTradingPlatform (Rust, SQLite).</strong> Software for systematic trading on an Alpaca paper account, in paper trading since 2026-12-03. The same event engine makes each decision in backtests and paper trading. <a href="https://github.com/TaylorAishman/AlgoTradingPlatform">github.com/TaylorAishman/AlgoTradingPlatform</a></li>
+        <li><strong>ESP32-DesktopTerminal (Rust, C, ESP-IDF).</strong> Firmware for a 7.5-inch e-ink desk terminal, under construction. The target has 4 MB of flash and approximately 520 KB of SRAM. <a href="https://github.com/TaylorAishman/ESP32-DesktopTerminal">github.com/TaylorAishman/ESP32-DesktopTerminal</a></li>
+      </ul>
+    </div>
 
     <h3 class="sub">Education</h3>
     <article class="job">
@@ -161,10 +180,9 @@
 
     <h3 class="sub">Skills</h3>
     <dl class="skills">
-      <dt>Customer and program</dt><dd class="prose-sm">Account management, communication with executives, program reviews, customer adoption, training, work with many teams</dd>
-      <dt>Robotics and systems</dt><dd class="prose-sm">Mobile manipulators, AMR and AGV systems, autonomy faults, LiDAR localization, stereo vision, fleet health, root-cause analysis, systems integration</dd>
-      <dt>Programming and data</dt><dd class="prose-sm">Python, C++, C, Rust, Bash, SQL, Pandas, NumPy, PyTorch</dd>
-      <dt>Tools</dt><dd class="prose-sm">Linux, Docker, Git, Foxglove, Grafana, Schrödinger</dd>
+      <dt>Programming and data</dt><dd class="prose-sm">Python, Rust, C++, C, Bash, SQL, Pandas, NumPy, PyTorch</dd>
+      <dt>Robotics</dt><dd class="prose-sm">Mobile manipulators, AMR and AGV systems, LiDAR mapping and localization, stereo vision, point clouds, fleet telemetry, autonomy troubleshooting, root-cause analysis, systems integration</dd>
+      <dt>Tools</dt><dd class="prose-sm">Linux, Docker, Git, Foxglove, Grafana, HPC, Schrödinger</dd>
     </dl>
 
     <h3 class="sub">Publication</h3>
@@ -183,9 +201,9 @@
   <div class="ph-palette__foot"><span class="ph-keyhint"><kbd class="ph-key">enter</kbd>run</span><span class="ph-keyhint"><kbd class="ph-key">esc</kbd>close</span></div>
 </dialog>
 
-<footer class="ph-status">
+<footer class="ph-status js">
   <span class="ph-status__mode" id="mode">BROWSE</span>
-  <span class="ph-status__seg is-strong" id="where">home</span>
+  <span class="ph-status__seg is-strong" id="where"></span>
   <span class="ph-status__echo" id="echo" role="status"></span>
   <span class="ph-status__fill"></span>
   <button class="ph-status__seg ph-status__seg--right js" id="guide-btn" type="button"><kbd class="ph-key">space</kbd> guide</button>

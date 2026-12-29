@@ -1,5 +1,5 @@
 /* Layout for this site only. Colours, type and components come from phosphor/. */
-html { scroll-padding-top: var(--space-15); background: var(--bg); }
+html { scroll-padding: var(--space-15) 0; background: var(--bg); }
 body.ph { margin: 0; padding-bottom: var(--space-15); }
 main { max-width: 72rem; margin: 0 auto; padding: 0 var(--space-5); }
 main > section { padding: var(--space-15) 0 0; scroll-margin-top: calc(var(--space-10) * -1); }
@@ -39,7 +39,6 @@ nav.ph-tabs { position: sticky; top: 0; z-index: var(--layer-float); }
 .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-4); margin-top: auto; padding-top: var(--space-3); border-top: var(--stroke-hair) solid var(--line); color: var(--ink-muted); }
 
 /* Resume */
-#resume > .prose { margin-top: var(--space-5); }
 .sub { font-size: inherit; font-weight: 600; margin: var(--space-10) 0 var(--space-5); padding-bottom: var(--space-1); border-bottom: var(--stroke-hair) solid var(--line-strong); }
 .job { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: var(--space-3) var(--space-10); }
 .job + .job { margin-top: var(--space-10); }
@@ -61,14 +60,16 @@ footer.ph-status { position: fixed; inset: auto 0 0; z-index: var(--layer-float)
 .ph-guide__item:hover { background: var(--bg-select); }
 dialog.ph-palette { margin: 15vh auto auto; padding: 0; color: var(--ink); max-width: calc(100% - 2rem); }
 dialog.ph-palette::backdrop { background: transparent; }
+/* iOS zooms the page when a smaller text field gets focus. */
+@media (pointer: coarse) { .ph-palette .ph-prompt input { font-size: 1rem; } }
 
 @media (max-width: 52rem) {
   .hero, .job, .skills { grid-template-columns: minmax(0, 1fr); }
-  .hero__art { grid-column: 1; grid-row: 2; max-width: 16rem; }
+  .hero__art { display: none; }
   .hero__text { grid-row: 1; }
   .hero .display-xl { font-size: 2.5rem; line-height: 2.5rem; }
   .skills dd { margin-bottom: var(--space-3); }
-  .wide, .ph-status__echo { display: none; }
+  .wide, #where, .ph-status__echo { display: none; }
   .ph-tab { padding-block: 0.75rem; }
   footer.ph-status { min-height: 2.75rem; line-height: 2.75rem; }
   .ph-guide { bottom: 3.5rem; }
@@ -79,6 +80,9 @@ dialog.ph-palette::backdrop { background: transparent; }
   html[data-theme] { --bg: #fff; --ink: #000; --ink-muted: #333; --line: #999; --line-strong: #666; }
   nav, footer, #home, #projects, #guide, #palette { display: none !important; }
   .print-only { display: inline; }
+  div.print-only { display: block; }
+  div.print-only ul { padding-left: 2ch; list-style: "· "; }
+  body.ph { padding: 0; }
   main { max-width: none; padding: 0; }
   main > section { padding: 0; }
   header br { display: none; }
@@ -95,6 +99,5 @@ dialog.ph-palette::backdrop { background: transparent; }
   .skills dt { font-size: 0.8125rem; font-weight: 600; color: var(--ink); }
   .skills dt::after { content: ": "; }
   .skills dd::after { content: "\A"; white-space: pre; }
-  #resume > .prose { margin-top: var(--space-2); }
   .ph .prose, .ph .prose-sm { max-width: none; font-size: 0.8125rem; line-height: 1.25rem; }
 }

@@ -11,5 +11,7 @@ fi
 cargo build --release --locked --target wasm32-unknown-unknown
 rm -rf dist
 cp -R site dist
-wasm-bindgen --target web --no-typescript --out-dir dist/wasm \
+# The page head loads only the font faces that this site uses.
+sed '/^@import/d' site/phosphor/bundle.css > dist/phosphor/bundle.css
+wasm-bindgen --target web --no-typescript --remove-name-section --remove-producers-section --out-dir dist/wasm \
   target/wasm32-unknown-unknown/release/site.wasm
