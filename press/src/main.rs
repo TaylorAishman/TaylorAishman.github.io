@@ -240,17 +240,18 @@ impl Site {
              <title>{AUTHOR}</title>\n<id>{SITE}/</id>\n<link href=\"{SITE}/\"/>\n\
              <link rel=\"self\" href=\"{SITE}/feed.xml\"/>\n<author><name>{AUTHOR}</name></author>\n\
              <updated>{}T00:00:00Z</updated>\n",
-            self.posts[0].date
+            self.posts.iter().map(Post::updated).max().unwrap_or_default()
         );
         for post in &self.posts {
             let url = format!("{SITE}{}", post.path());
             // Readers resolve links against xml:base.
             xml += &format!(
                 "<entry xml:base=\"{url}\">\n<title>{}</title>\n<id>{url}</id>\n<link href=\"{url}\"/>\n\
-                 <updated>{}T00:00:00Z</updated>\n<summary>{}</summary>\n\
+                 <published>{}T00:00:00Z</published>\n<updated>{}T00:00:00Z</updated>\n<summary>{}</summary>\n\
                  <content type=\"html\">{}</content>\n</entry>\n",
                 escape(&post.title),
                 post.date,
+                post.updated(),
                 escape(&post.summary),
                 escape(&post.html)
             );
@@ -302,6 +303,9 @@ fn label(post: &Post) -> String {
     }
     if let Some(version) = &post.version {
         text += &format!(" · <span class=\"nowrap\">release {}</span>", escape(version));
+    }
+    if let Some(written) = &post.written {
+        text += &format!(" · <span class=\"nowrap\">written {}</span>", time(written));
     }
     if post.draft {
         text += " · <span class=\"draft nowrap\">▲ draft</span>";
@@ -381,6 +385,16 @@ mod tests {
         assert!(file(&files, "updates/b/index.html").contains("<p>{{main}}</p>"));
         assert!(file(&files, "writing/a/index.html").contains("A &amp; a"));
         assert!(file(&files, "feed.xml").contains("<updated>2026-02-01T00:00:00Z</updated>"));
+    }
+
+    #[test]
+    fn a_post_written_later_shows_both_dates() {
+        let text = "---\ntitle: A\nsummary: s\nwritten: 2026-03-01\n---\n";
+        let files = site(&[("2026-01-01-a", text)]).files().unwrap();
+        let page = file(&files, "writing/a/index.html");
+        assert!(page.contains("2026-01-01</time>") && page.contains("written <time"));
+        let feed = file(&files, "feed.xml");
+        assert!(feed.contains("<published>2026-01-01T") && feed.contains("<updated>2026-03-01T"));
     }
 
     #[test]

@@ -15,7 +15,7 @@ This is the home page as the PC simulator draws it. The weather, headlines and p
 - **Data.** The code that reads the weather, news and price services is written. It spaces the calls to stay below the limit of each service.
 - **Tests.** 187 tests pass on a PC.
 
-On the device, the firmware starts, shows a splash screen and records each button press in the log.
+On the device, the firmware starts and shows a splash screen. The code that reads the buttons is written, but its last recorded test was before the buttons were connected.
 
 ## What remains
 

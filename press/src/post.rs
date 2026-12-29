@@ -41,6 +41,8 @@ pub struct Post {
     pub summary: String,
     pub project: Option<String>,
     pub version: Option<String>,
+    /// The day of writing, for a post about an earlier date.
+    pub written: Option<String>,
     pub draft: bool,
     pub html: String,
 }
@@ -67,6 +69,7 @@ impl Post {
                 "summary" => post.summary = value.into(),
                 "project" => post.project = Some(value.into()),
                 "version" => post.version = Some(value.into()),
+                "written" => post.written = Some(value.into()),
                 "draft" => post.draft = value.parse().map_err(|_| "draft must be true or false")?,
                 key => return Err(format!("unknown header key: {key}")),
             }
@@ -76,6 +79,11 @@ impl Post {
         }
         if post.version.is_some() && post.project.is_none() {
             return Err("a version needs a project".into());
+        }
+        if let Some(written) = &post.written
+            && (!is_date(written) || *written <= post.date)
+        {
+            return Err("written must be a date after the date of the post".into());
         }
         let options =
             Options::ENABLE_TABLES | Options::ENABLE_STRIKETHROUGH | Options::ENABLE_FOOTNOTES;
@@ -87,6 +95,11 @@ impl Post {
         if self.project.is_some() { Section::Updates } else { Section::Writing }
     }
 
+    /// The day on which the text last became new to a reader.
+    pub fn updated(&self) -> &str {
+        self.written.as_deref().unwrap_or(&self.date)
+    }
+
     pub fn path(&self) -> String {
         format!("/{}/{}/", self.section().name(), self.slug)
     }
@@ -95,17 +108,22 @@ impl Post {
 fn split_name(stem: &str) -> Option<(&str, &str)> {
     let (date, slug) = stem.split_at_checked(10)?;
     let slug = slug.strip_prefix('-')?;
-    let [year, month, day] = date.split('-').collect::<Vec<_>>().try_into().ok()?;
+    let good = is_date(date)
+        && !slug.is_empty()
+        && slug.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-');
+    good.then_some((date, slug))
+}
+
+fn is_date(text: &str) -> bool {
+    let parts: Vec<&str> = text.split('-').collect();
+    let [year, month, day] = parts[..] else { return false };
     let number = |text: &str, length: usize| -> Option<u32> {
         let digits = text.len() == length && text.bytes().all(|b| b.is_ascii_digit());
         digits.then(|| text.parse().ok())?
     };
-    number(year, 4)?;
-    let good = (1..=12).contains(&number(month, 2)?)
-        && (1..=31).contains(&number(day, 2)?)
-        && !slug.is_empty()
-        && slug.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-');
-    good.then_some((date, slug))
+    number(year, 4).is_some()
+        && number(month, 2).is_some_and(|m| (1..=12).contains(&m))
+        && number(day, 2).is_some_and(|d| (1..=31).contains(&d))
 }
 
 pub fn escape(text: &str) -> String {
@@ -137,6 +155,10 @@ mod tests {
             ["one", "2026-13-01-a", "2026-12-28", "2026-12-28-", "2026-12-28-Big", "é026-12-28-a"]
         {
             assert!(error(stem, good).contains("name the file"), "{stem}");
+        }
+        for written in ["soon", "2026-12-28", "2026-12-01"] {
+            let text = format!("---\ntitle: t\nsummary: s\nwritten: {written}\n---\n");
+            assert!(error("2026-12-28-a", &text).contains("written"), "{written}");
         }
         assert!(error("2026-12-28-a", "text").contains("header"));
         assert!(error("2026-12-28-a", "---\ntitle: t\n---\n").contains("summary"));

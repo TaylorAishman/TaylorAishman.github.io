@@ -33,6 +33,7 @@ The text, in Markdown.
 - `title` and `summary` are necessary. The other lines are optional.
 - With `project`, the post goes to Updates, and the project card links to its latest post. Use the name on the card. Without `project`, the post goes to Writing.
 - `version` marks a release.
+- `written` is for a post about an earlier date: the file name has the date of the event, and `written: YYYY-MM-DD` shows the day of writing.
 - `draft: true` keeps the post off the site. The file is still public in this repository.
 - Put images in `site/media/` and use `![text](/media/name.png)`.
 
