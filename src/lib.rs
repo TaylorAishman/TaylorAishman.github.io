@@ -42,6 +42,9 @@ static COMMANDS: [Command; 8] = [
     command("c", "commands", Action::Palette),
 ];
 
+/// The small labyrinth from `favicon.svg`, on a grid of 16 cells.
+const ICON: &str = "M1 2h1v11h-1zM1 13h7v1h-7zM1 1h13v1h-13zM3 4h1v7h-1zM3 11h3v1h-3zM3 3h9v1h-9zM5 6h1v5h-1zM5 5h5v1h-5zM7 7h1v6h-1zM9 6h1v8h-1zM11 4h1v9h-1zM11 13h3v1h-3zM13 2h1v11h-1z";
+
 const GUIDE_DELAY_MS: i32 = 400;
 const ECHO_MS: i32 = 4000;
 
@@ -165,13 +168,10 @@ impl App {
             }
         };
         let (bg, ink) = (color("--bg")?, color("--ink")?);
-        let mark = find::<Element>(&self.document, ".hero__art path")?
-            .get_attribute("d")
-            .ok_or("no mark")?;
         let icon = format!(
-            "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>\
-             <path fill='{bg}' d='M0 0h100v100H0z'/>\
-             <path fill='{ink}' fill-rule='evenodd' d='{mark}'/></svg>"
+            "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'>\
+             <path fill='{bg}' d='M0 0h16v16H0z'/>\
+             <path fill='{ink}' d='{ICON}'/></svg>"
         );
         find::<Element>(&self.document, "link[rel=icon]")?.set_attribute("href", &icon)
     }
