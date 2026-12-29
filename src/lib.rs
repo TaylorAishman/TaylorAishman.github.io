@@ -134,6 +134,9 @@ impl App {
             self.theme.set_selected_index(0);
             self.apply_theme();
         }
+        // On a first visit, this code can run before the style sheets load.
+        let _ = self.draw_icon();
+        on(&self.window, "load", |_| self.draw_icon()).ok();
         on(&self.theme, "change", |_| {
             self.apply_theme();
             Ok(())
@@ -148,6 +151,29 @@ impl App {
         if let Ok(Some(storage)) = self.window.local_storage() {
             let _ = storage.set_item("cartridge", &name);
         }
+        let _ = self.draw_icon();
+    }
+
+    /// Draws the tab icon in the colors of the current theme.
+    fn draw_icon(&self) -> Result {
+        let style = self.window.get_computed_style(&self.root)?.ok_or("no style")?;
+        let color = |name| -> Result<String> {
+            let value = style.get_property_value(name)?;
+            match value.trim() {
+                "" => Err("no color".into()),
+                value => Ok(value.replace('#', "%23")),
+            }
+        };
+        let (bg, ink) = (color("--bg")?, color("--ink")?);
+        let mark = find::<Element>(&self.document, ".hero__art path")?
+            .get_attribute("d")
+            .ok_or("no mark")?;
+        let icon = format!(
+            "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>\
+             <path fill='{bg}' d='M0 0h100v100H0z'/>\
+             <path fill='{ink}' fill-rule='evenodd' d='{mark}'/></svg>"
+        );
+        find::<Element>(&self.document, "link[rel=icon]")?.set_attribute("href", &icon)
     }
 
     // Guide: space, then a key. It appears only after a pause.
