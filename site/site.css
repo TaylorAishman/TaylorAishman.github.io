@@ -17,15 +17,10 @@ nav.ph-tabs { position: sticky; top: 0; z-index: var(--layer-float); }
 .ph-tab[aria-current] b { color: var(--accent); font-weight: 600; }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); gap: var(--space-10); align-items: center; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: var(--space-10); align-items: center; }
 .hero__art { grid-column: 2; grid-row: 1; width: 100%; }
 .hero__text { grid-column: 1; grid-row: 1; display: grid; gap: var(--space-5); }
-.hero__art path { stroke: var(--line-strong); stroke-width: 1; }
-.hero__art .a { fill: var(--accent); }
-.hero__art .b { fill: var(--hue-teal); }
-.hero__art .c { fill: var(--hue-red); }
-.hero__art .d { fill: var(--bg-select); }
-.hero__art .e { fill: var(--mode-insert); }
+.hero__art { fill: var(--accent); }
 .actions, .links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 
 /* Projects */
@@ -65,8 +60,9 @@ dialog.ph-palette::backdrop { background: transparent; }
 
 @media (max-width: 52rem) {
   .hero, .job, .skills { grid-template-columns: minmax(0, 1fr); }
-  .hero__art { display: none; }
-  .hero__text { grid-row: 1; }
+  .hero__art { grid-column: 1; grid-row: 1; width: 6rem; }
+  .hero { gap: var(--space-5); }
+  .hero__text { grid-row: 2; }
   .hero .display-xl { font-size: 2.5rem; line-height: 2.5rem; }
   .skills dd { margin-bottom: var(--space-3); }
   .wide, #where, .ph-status__echo { display: none; }
